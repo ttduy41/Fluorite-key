@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLUORITE AUTH SERVER</title>
+    <style>
+        /* Giao diện Dark/Cyberpunk cho chuyên nghiệp */
+        body {
+            background-color: #0a0a0a;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            border: 2px solid #00ff00;
+            padding: 20px;
+            box-shadow: 0 0 15px #00ff00;
+        }
+        .status { font-weight: bold; font-size: 1.5em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>FLUORITE AUTH SYSTEM</h2>
+        <div id="result" class="status">CHECKING...</div>
+    </div>
+
+    <script>
+        // Lấy key từ URL ?key=...
+        const params = new URLSearchParams(window.location.search);
+        const userKey = params.get('key');
+
+        // ĐỊNH DẠNG KEY CỐ ĐỊNH CỦA VINH
+        const MASTER_KEY = "09teamvn"; 
+
+        const display = document.getElementById('result');
+
+        if (userKey === MASTER_KEY) {
+            // APP ĐỌC NỘI DUNG TRANG WEB, NẾU THẤY CHỮ NÀY SẼ MỞ KHÓA
+            document.body.innerHTML = "SUCCESS"; 
+        } else if (!userKey) {
+            display.innerText = "WAITING FOR KEY...";
+            display.style.color = "yellow";
+        } else {
+            display.innerText = "INVALID KEY";
+            display.style.color = "red";
+        }
+    </script>
+</body>
+</html>
